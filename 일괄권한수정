@@ -1,0 +1,12 @@
+# 경로 및 경로 하위에 모든 폴더, 파일에 권한 일괄수정
+
+$path = "경로"
+
+icacls "$path" /inheritance:d /T
+if ($LASTEXITCODE -ne 0) { throw "상속 해제 실패" }
+# 상속있으면 명시적 권한으로 임시해제
+
+
+icacls "$path" /remove "*S-1-5-32-545" /T
+if ($LASTEXITCODE -ne 0) { throw "Users 권한 제거 실패" }
+# User 권한 제거목적
